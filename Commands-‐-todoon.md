@@ -83,3 +83,26 @@ and after the run:
 - `$TODOON_ENCODING_ERRORS`
 - `$TODOON_ISSUES_GENERATED`
 - `$TODOON_DUPLICATE_ISSUES_AVOIDED`
+
+### Examples
+
+> Find ALL issues in the current working directory (including any hidden folders/files) and exit non-zero if any are
+> found
+>
+> ```bash
+> todoon --force
+> ```
+
+> Show the issues the files "a.txt", "b.txt", and all the files that are under the directory "c/" without failing
+>
+> ```bash
+> todoon --silent a.txt b.txt c/
+> ```
+
+> Generate all the issues found in the project that haven't already been generated (
+> assumes [issues environment](#issues) is set up correctly and a .todo-ignore is in place)
+>
+> ```bash
+> gh auth login 
+> todoon --silent --mode issue 
+> ```
