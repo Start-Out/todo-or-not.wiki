@@ -84,6 +84,18 @@ and after the run:
 - `$TODOON_ISSUES_GENERATED`
 - `$TODOON_DUPLICATE_ISSUES_AVOIDED`
 
+
+
+### Issues
+
+Issues are generated up to a limit (see [Environment Variables](Settings#environment-variables)) and contain the line which contains the TODO or FIXME and up to `$MAXIMUM_ISSUES_GENERATED` of the preceding and following lines. See [the examples in the README](https://github.com/Start-Out/todo-or-not?tab=readme-ov-file#example) for a good representation of how these look.
+
+Issue generation is best supported from GitHub actions, the YAML included in this repository generates the necessary credentials and keeps them safe for you, so it's the most recommended option. However, if you wish to run this elsewhere, you must supply valid values to each of the following environment variables:
+
+- GITHUB_REF_NAME
+- GITHUB_REPOSITORY
+- GITHUB_TRIGGERING_ACTOR
+
 ### Examples
 
 > Find ALL issues in the current working directory (including any hidden folders/files) and exit non-zero if any are
