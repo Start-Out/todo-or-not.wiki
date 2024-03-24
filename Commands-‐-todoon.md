@@ -84,8 +84,6 @@ and after the run:
 - `$TODOON_ISSUES_GENERATED`
 - `$TODOON_DUPLICATE_ISSUES_AVOIDED`
 
-
-
 ### Issues
 
 Issues are generated up to a limit (see [Environment Variables](Settings#environment-variables)) and contain the line which contains the TODO or FIXME and up to `$MAXIMUM_ISSUES_GENERATED` of the preceding and following lines. See [the examples in the README](https://github.com/Start-Out/todo-or-not?tab=readme-ov-file#example) for a good representation of how these look.
@@ -111,8 +109,8 @@ Issue generation is best supported from GitHub actions, the YAML included in thi
 > todoon --silent a.txt b.txt c/
 > ```
 
-> Generate all the issues found in the project that haven't already been generated (
-> assumes [issues environment](#issues) is set up correctly and a .todo-ignore is in place)
+> Generate all the issues found in the project that haven't already been generated
+> (assumes [issues environment](#issues) is set up correctly and a .todo-ignore is in place)
 >
 > ```bash
 > gh auth login 
