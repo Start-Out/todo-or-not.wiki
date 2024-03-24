@@ -27,3 +27,21 @@ Options:
                                   paths.  [default: source-text]
   --help                          Show this message and exit.
 ```
+
+
+## Examples
+
+> Combining common ignore files into an existing .todo-ignore file. If any files don't exist, they will simply be
+> ignored gracefully.
+>
+> ```bash
+> todoignore-util -up .gitignore .prettierignore
+> ```
+
+> Writing a new .todo-ignore file that contains all hidden folders (those which start with '.') to the .todo-ignore.
+>
+> TODO untested
+> 
+> ```bash
+> todoignore-util $( ls -a | grep "^\.[^.]" )
+> ```
