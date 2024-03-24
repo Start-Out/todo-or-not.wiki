@@ -4,4 +4,4 @@ TODO Or Not (todoon) is, in essence, a simple tool that checks your project for 
 
 Use this wiki to learn about how to use the tool and its integrations, see topics on the left!
 
-## [Or click here to see the Quick Start section!](/quickstart)
+## [Click here to get started!](/Quick-Start)
