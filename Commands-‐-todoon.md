@@ -16,16 +16,22 @@ Arguments:
               except for those specified in .todo-ignore will be scanned.
 
 Options:
-  -p, --print / -i, --issue  Whether to print the discovered TODOs and FIXMEs
-                             to stderr or to try an generate GitHub issues
-                             [default: print]
-  -s, --silent               If specified, todoon will not exit with an error
-                             code even when TODOs and/or FIXMEs are detected
-  -f, --force                If specified, the .todo-ignore file will not be
-                             used. NOT RECOMMENDED
-  -v, --verbose              If specified, todoon will not to print lengthy or
-                             numerous messages (like each encoding failure)
-  --help                     Show this message and exit. 
+  -p, --print / -i, --issue     Whether to print the discovered TODOs and
+                                FIXMEs to stderr or to try an generate GitHub
+                                issues  [default: print]
+  -s, --silent                  If specified, todoon will not exit with an
+                                error code even when TODOs and/or FIXMEs are
+                                detected
+  -c, --closed-duplicates-fail  If specified, todoon will exit with error code
+                                if duplicate issues are found in a 'closed'
+                                state, will do so even if --silent/-s is
+                                specified
+  -f, --force                   If specified, the .todo-ignore file will not
+                                be used. NOT RECOMMENDED
+  -v, --verbose                 If specified, todoon will not to print lengthy
+                                or numerous messages (like each encoding
+                                failure)
+  --help                        Show this message and exit.
 ```
 
 ### Arguments
@@ -34,48 +40,24 @@ Options:
 : This optional argument allows you to specify which files todoon should scan. When left blank, todoon will scan every
 file in the working directory that is not filtered out by the .todo-ignore
 
-### Options
-
---mode PRINT
-: The default configuration, will print the discovered issues to stderr
-
---mode ISSUE
-: Will generate issues and submit them via the [gh cli](https://cli.github.com/), with checks (see [Issues](#issues))
-
---silent
-: Do not exit with a non-zero exit code, even if TODOs and/or FIXMEs are found
-
---force
-: Run todo_check without a .todo-ignore. NOT RECOMMENDED! There could be a lot of files in there.
-
---verbose
-: Print everything while running todoon, this will print each encoding error and which file it concerns.
-
---ni FILENAME
-: Copy the contents of other files into a **N**EW [.todo-ignore](#todo-ignore), this option must be specified for each.
-e.g. `--ni .gitignore --ni .prettierignore`
-
---xi FILENAME
-: Copy the contents of other files into a E**X**ISTING [.todo-ignore](#todo-ignore), this option must be specified for
-each. e.g. `--ni .gitignore --xi .prettierignore`
+### Feedback
 
 If a file discovered by `todoon` is not of a supported
 encoding [see [SUPPORTED_ENCODINGS_TODO_CHECK](todo_or_not/localize.py) for most up-to-date list] it will be skipped.
 The number of skipped files is summarized at the end of the run.
 
-### Feedback
-
-todoon will summarize the run in stderr when it completes, it will also update a number of environment variables during
+`todoon` will summarize the run in stderr when it completes, it will also update a number of environment variables during
 and after the run:
 
 - `$TODOON_STATUS`
     - `starting`
-    - `parsing-todo-ignore` (if applicable)
-    - `collecting-targets` (if no targets specified)
-    - `collecting-issues` (if mode is "issue")
+    - `parsing-todo-ignore` (if [FILES] is not specified, default behavior)
+    - `collecting-targets` (if no [FILES] specified)
+    - `collecting-issues` (if `-i` or `--issue` is specified)
     - `scanning-files`
+    - `finished`
 - `$TODOON_PROGRESS`
-    - starting at status `scanning-files`, this variable is updated to a percentage (e.g. '18.7') which reflects the
+    - starting at status `scanning-files`, this variable is updated to a percentage represented as a string (e.g. '18.7') which reflects the
       number of targets scanned of all targets found
 - `$TODOON_FILES_SCANNED`
 - `$TODOON_TODOS_FOUND`
@@ -83,6 +65,7 @@ and after the run:
 - `$TODOON_ENCODING_ERRORS`
 - `$TODOON_ISSUES_GENERATED`
 - `$TODOON_DUPLICATE_ISSUES_AVOIDED`
+- `$TODOON_DUPLICATE_CLOSED_ISSUES`
 
 ### Issues
 
@@ -109,10 +92,11 @@ Issue generation is best supported from GitHub actions, the YAML included in thi
 > todoon --silent a.txt b.txt c/
 > ```
 
-> Generate all the issues found in the project that haven't already been generated
+> Generate all the issues found in the project that haven't already been generated, but exit with an error if an 
+> issue is found to already be closed
 > (assumes [issues environment](#issues) is set up correctly and a .todo-ignore is in place)
 >
 > ```bash
 > gh auth login 
-> todoon --silent --mode issue 
+> todoon -ics 
 > ```
