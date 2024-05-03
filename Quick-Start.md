@@ -30,6 +30,6 @@ assumes [issues environment](#issues) is set up correctly and a .todo-ignore is 
 
 ```bash
 gh auth login 
-todoon --silent --mode issue 
+todoon --silent --issue 
 ```
 
