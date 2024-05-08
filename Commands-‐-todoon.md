@@ -28,9 +28,10 @@ Options:
                                 specified
   -f, --force                   If specified, the .todo-ignore file will not
                                 be used. NOT RECOMMENDED
-  -v, --verbose                 If specified, todoon will not to print lengthy
+  -V, --verbose                 If specified, todoon will not to print lengthy
                                 or numerous messages (like each encoding
                                 failure)
+  -v, --version                 Show the application version and exit.
   --help                        Show this message and exit.
 ```
 
