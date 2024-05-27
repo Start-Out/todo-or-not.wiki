@@ -3,36 +3,52 @@
 ## Usage
 
 ```bash
-'''
-
-  Checks files for occurrences of TODO or FIXME and reports them for use with
-  automation or other development operations.
-
-'''
-
-Arguments:
-  [FILES]...  If specified, only these [FILES] will be scanned for TODOs and
-              FIXMEs. Otherwise, all files in the current working directory
-              except for those specified in .todo-ignore will be scanned.
-
-Options:
-  -p, --print / -i, --issue     Whether to print the discovered TODOs and
-                                FIXMEs to stderr or to try an generate GitHub
-                                issues  [default: print]
-  -s, --silent                  If specified, todoon will not exit with an
-                                error code even when TODOs and/or FIXMEs are
-                                detected
-  -c, --closed-duplicates-fail  If specified, todoon will exit with error code
-                                if duplicate issues are found in a 'closed'
-                                state, will do so even if --silent/-s is
-                                specified
-  -f, --force                   If specified, the .todo-ignore file will not
-                                be used. NOT RECOMMENDED
-  -V, --verbose                 If specified, todoon will not to print lengthy
-                                or numerous messages (like each encoding
-                                failure)
-  -v, --version                 Show the application version and exit.
-  --help                        Show this message and exit.
+ Usage: todo_check.py todoon [OPTIONS] [FILES]...                               
+                                                                                
+ Checks files for occurrences of TODO or FIXME and reports them for use with    
+ automation or other development operations                                     
+                                                                                
+╭─ Arguments ──────────────────────────────────────────────────────────────────╮
+│   files      [FILES]...  If specified, only these [FILES] will be scanned    │
+│                          for TODOs and FIXMEs. Otherwise, all files in the   │
+│                          current working directory except for those          │
+│                          specified in .todo-ignore will be scanned           │
+│                          [default: None]                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --print                   -p  --issue  -i    Whether to print the discovered │
+│                                              TODOs and FIXMEs to stderr or   │
+│                                              to try generating GitHub issues │
+│                                              [default: print]                │
+│ --silent                  -s                 (No fail) If specified, todoon  │
+│                                              will not exit with an error     │
+│                                              code even when TODOs and/or     │
+│                                              FIXMEs are detected             │
+│ --closed-duplicates-fail  -c                 If specified, todoon will exit  │
+│                                              with error code if duplicate    │
+│                                              GitHub issues are found in a    │
+│                                              'closed' state, will do so even │
+│                                              if --silent/-s is specified     │
+│ --force                   -f                 (NOT RECOMMENDED) If specified, │
+│                                              no .todo-ignore file will be    │
+│                                              used                            │
+│ --verbose                 -V                 If specified, todoon will not   │
+│                                              to print lengthy or numerous    │
+│                                              messages (like each encoding    │
+│                                              failure)                        │
+│ --quiet                   -q                 If specified, todoon will only  │
+│                                              print the summary               │
+│ --very-quiet              -Q                 If specified, todoon will not   │
+│                                              print anything at all           │
+│ --progress-bar            -P                 If specified, todoon will       │
+│                                              display a progress bar while    │
+│                                              scanning files. NOTE: This adds │
+│                                              a small amount of overhead      │
+│                                              (will take a little longer)     │
+│ --version                 -v                 Show the application version    │
+│                                              and exit.                       │
+│ --help                                       Show this message and exit.     │
+╰──────────────────────────────────────────────────────────────────────────────╯
 ```
 
 ### Arguments
@@ -43,12 +59,35 @@ file in the working directory that is not filtered out by the .todo-ignore
 
 ### Feedback
 
-If a file discovered by `todoon` is not of a supported
-encoding [see [SUPPORTED_ENCODINGS_TODO_CHECK](todo_or_not/localize.py) for most up-to-date list] it will be skipped.
-The number of skipped files is summarized at the end of the run.
+#### Summary
 
-`todoon` will summarize the run in stderr when it completes, it will also update a number of environment variables during
-and after the run:
+`todoon` will summarize the run in the console when it completes. As an example, this output comes from a call to `todoon -sf` which forced a scan of this entire repository:
+
+```
+##########################
+# Summary
+# (PRINT MODE)
+# 375 TODO | 23 FIXME
+# 71 Files skipped due to unsupported encodings
+# 186 Files scanned
+##########################
+
+  * INFO: New issues detected, but todoon ran in --silent mode
+
+```
+
+> [!NOTE]
+> Consider this line of the output:
+> ```
+> # 71 Files skipped due to unsupported encodings
+> ```
+>
+> If a file discovered by `todoon` is not of a supported
+> encoding [see [SUPPORTED_ENCODINGS_TODO_CHECK](todo_or_not/localize.py) for most up-to-date list] it will be skipped.
+
+#### Environment
+
+During and after the course of a run, `todoon` will set/update a number of environment variables:
 
 - `$TODOON_STATUS`
     - `starting`
