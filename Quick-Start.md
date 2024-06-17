@@ -18,7 +18,7 @@ def add_to_todo_list(x):
   list.append(x)  # TODO Add additional validation
 ```
 
-will result in only one Hit: `  list.append(x)  # TODO Add additional validation`. Notice that the string 'todo' is in the function's signature, but it did not trigger a Hit.
+will result in only one Hit: `list.append(x)  # TODO Add additional validation`. Notice that the string 'todo' is in the comment above the function's signature, but it did not trigger a Hit.
 
 ## Basic Use
 
