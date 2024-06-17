@@ -13,7 +13,8 @@ todoon
 For example, the following code:
 
 ```python
-def add_to_todo_list(x):  # todoon
+# Update the todo list with one item  # todoon
+def add_to_todo_list(x):
   list.append(x)  # TODO Add additional validation
 ```
 
