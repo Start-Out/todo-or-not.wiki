@@ -29,6 +29,11 @@
 │                                              GitHub issues are found in a    │
 │                                              'closed' state, will do so even │
 │                                              if --silent/-s is specified     │
+│ --github-env                                 If specified, todoon will push  │
+│                                              environment variables to the    │
+│                                              special $GITHUB_ENV file. This  │
+│                                              allows the variables to persist │
+│                                              across steps in a workflow.     │
 │ --force                   -f                 (NOT RECOMMENDED) If specified, │
 │                                              no .todo-ignore file will be    │
 │                                              used                            │
@@ -106,6 +111,16 @@ During and after the course of a run, `todoon` will set/update a number of envir
 - `$TODOON_ISSUES_GENERATED`
 - `$TODOON_DUPLICATE_ISSUES_AVOIDED`
 - `$TODOON_DUPLICATE_CLOSED_ISSUES`
+
+> [!IMPORTANT]
+> GitHub Actions integration:
+>
+> Make note of the `--github-env` option, in order for environment variables to persist across steps in a job this option must be enabled!
+>
+> When enabled, environment variables should be accessed with the `"${{ env.TODOON_DUPLICATE_CLOSED_ISSUES }}"` syntax, see this workflow for a good example of how this works [see this workflow that shows a persistent environment variable across jobs being used for more granular control over closed issues](https://github.com/Start-Out/todo-or-not/blob/d7ac51a6db70f250fc8833731bf84ec7b2197bb6/.github/workflows/todoon-issues-test.yml).
+>
+> Under the hood, the GitHub Actions environment uses a special file ($GITHUB_ENV) that stores these variables. When you enable the `--github-env` flag, todoon will write to that file in addition to exporting the env variables. This has strange behaviors outside of the GitHub Actions environment, so you should only need it in your workflows.
+
 
 ### Issues
 
