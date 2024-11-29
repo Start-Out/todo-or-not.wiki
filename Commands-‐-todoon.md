@@ -66,6 +66,9 @@ file in the working directory that is not filtered out by the .todo-ignore
 
 #### Summary
 
+> [!IMPORTANT]
+> The way that todoon checks for duplicate issues is simply be comparing the TITLES of issues submitted by the `todoon bot` itself, so if you've used similar titles in your titled issues or identical lines, duplicates will be detected
+
 `todoon` will summarize the run in the console when it completes. As an example, this output comes from a call to `todoon -sf` which forced a scan of this entire repository:
 
 ```
