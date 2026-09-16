@@ -3,7 +3,7 @@
 ## Usage
 
 ```bash
- Usage: todo_check.py todoon [OPTIONS] [FILES]...                               
+ Usage: todoon [OPTIONS] [FILES]...                               
                                                                                 
  Checks files for occurrences of TODO or FIXME and reports them for use with    
  automation or other development operations                                     
